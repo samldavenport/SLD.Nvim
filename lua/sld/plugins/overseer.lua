@@ -5,7 +5,7 @@ return {
         opts = {
             task_list = {
                 direction = "bottom",
-                min_height = 10,
+                min_height = 15,
             },
         },
 
