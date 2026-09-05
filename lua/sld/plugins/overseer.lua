@@ -2,21 +2,19 @@ return {
     {
         "stevearc/overseer.nvim",
 
-        opts = {
-            task_list = {
-                direction = "bottom",
-                min_height = 15,
-            },
-        },
-
         config = function()
             local overseer = require("overseer")
             overseer.setup({
-
+                task_list = {
+                    direction  = "bottom",
+                    height     = 15,
+                    min_height = 15,
+                    max_height = 30
+                },
             })
 
-            vim.keymap.set({"n"}, "<leader>ot", "<cmd>OverseerToggle<CR>") 
-            vim.keymap.set({"n"}, "<leader>or", "<cmd>OverseerRun<CR>") 
+            vim.keymap.set({ "n" }, "<leader>ot", "<cmd>OverseerToggle<CR>")
+            vim.keymap.set({ "n" }, "<leader>or", "<cmd>OverseerRun<CR>")
         end
     },
 }
