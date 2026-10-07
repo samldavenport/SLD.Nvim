@@ -1,3 +1,5 @@
+vim.lsp.log.set_level("ERROR")
+
 vim.diagnostic.config({
 
     virtual_text = true,

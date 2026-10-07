@@ -52,6 +52,9 @@ vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv")
 
 -- no recording
 vim.keymap.set("v", "Q", "<nop>")
+vim.keymap.set("v", "q", "<nop>")
+vim.keymap.set("n", "Q", "<nop>")
+vim.keymap.set("n", "q", "<nop>")
 
 -- hex
 vim.keymap.set("n", "<leader>vh", ":%!xxd<CR>");

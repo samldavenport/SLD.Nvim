@@ -9,5 +9,6 @@ require('sld.config.theme')
 require('sld.config.autocmd')
 --require('sld.config.colors')
 require('sld.config.diagnostics')
+require('sld.config.claude')
 
 vim.deprecate = function() end
