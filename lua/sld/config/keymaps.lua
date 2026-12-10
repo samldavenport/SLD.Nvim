@@ -59,3 +59,13 @@ vim.keymap.set("n", "q", "<nop>")
 -- hex
 vim.keymap.set("n", "<leader>vh", ":%!xxd<CR>");
 vim.keymap.set("n", "<leader>vt", ":%!xxd -r<CR>");
+
+-- replace all whole-word instances of a word in the file: :%s/\<\(WORDA\)\>/WORDB/g
+vim.keymap.set("n", "<leader>rw", function()
+    local from = vim.fn.input("Replace: ", vim.fn.expand("<cword>"))
+    if from == "" then return end
+    local to = vim.fn.input("Replace '" .. from .. "' with: ")
+    from = vim.fn.escape(from, [[\/.*$^~[]])
+    to = vim.fn.escape(to, [[\/&~]])
+    vim.cmd("%s/\\<\\(" .. from .. "\\)\\>/" .. to .. "/ge")
+end, { desc = "Replace all instances of word in file" })
